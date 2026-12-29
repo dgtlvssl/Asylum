@@ -1,5 +1,5 @@
 
-from Database.Base import db_action,set_attribute,add_row
+from Database.Base import db_action,set_attribute
 
 from Database.Character import get_character
 

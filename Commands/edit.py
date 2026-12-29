@@ -5,16 +5,14 @@ from typing import Optional
 import asyncio
 from Actions.edit_action import edit_character,give_trait
 from error import GameError
-from Reference.balance import Rarity_base
-from Shitsets.radar import draw_radar
 from Reference.stats import Stats
-
+from Reference.traits import trait_type
 
 from Reference.balance import Rarity_base as rarity_list
 
 
 
-Stat = Optional[app_commands.Range[int,0,250]]
+Stat = Optional[app_commands.Range[int,0,200]]
 Nam = Optional[app_commands.Range[str,0,15]]
 
 class edit_command(commands.Cog):
@@ -22,11 +20,11 @@ class edit_command(commands.Cog):
     @app_commands.checks.cooldown(1,2)
     @app_commands.checks.has_permissions(administrator=True)
     @app_commands.choices(rarity=[app_commands.Choice(name=f"{ext.icon} {key}",value=key) for key,ext in rarity_list.items()])
-    async def edit(self, interaction: discord.Interaction, character: discord.Member, rarity: Nam = None,edge: Stat = None, influence: Stat = None, niceness: Stat = None,intellect: Stat = None, ragebait: Stat = None, cringe: Stat = None,weird: Stat = None, humour: Stat = None):
+    async def edit(self, interaction: discord.Interaction, character: discord.Member, rarity: Nam = None,aggression: Stat = None, influence: Stat = None, kindness: Stat = None,intellect: Stat = None, bait: Stat = None, shameless: Stat = None,quirky: Stat = None, charisma: Stat = None):
         await interaction.response.defer(ephemeral=True)
         if rarity not in rarity_list.keys():
             rarity = None
-        vals = [rarity,edge,influence,humour,niceness,intellect,cringe,ragebait,weird,]
+        vals = [rarity,aggression,charisma,influence,kindness,quirky,shameless,intellect,bait,]
         nams = ["Rarity", *Stats]
         var = dict(zip(nams,vals))
         var2 ={name: value for name, value in var.items() if value is not None}
@@ -37,10 +35,10 @@ class edit_command(commands.Cog):
             return
         sum = "\n".join(f"{name}: **{row[name]}**" for name in var2)
         await interaction.followup.send(f"**{row['Username']}**\n{sum}", ephemeral=True)
-    
+
     @app_commands.command(name="give_trait",description="admin command")
     @app_commands.checks.cooldown(1,2)
-    @app_commands.checks.has_permissions(administrator=True)
+    @app_commands.choices(trait_type=[app_commands.Choice(name=n.value,value=n.value)  for n in list(trait_type) ])
     async def give_trait(self, interaction: discord.Interaction, character: discord.Member, trait_type: Optional[str] , trait: Optional[str]):
         await interaction.response.defer(ephemeral=True)
         try:

@@ -18,7 +18,6 @@ class character_card(discord.ui.View):
         self.claim_lock = asyncio.Lock()
         self.message : discord.Message | None
         self.embed : discord.Embed | None = embed 
-
     @discord.ui.button(
         label="Claim",
         emoji="📖",

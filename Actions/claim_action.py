@@ -2,11 +2,10 @@
 
 
 import time
-from configuration import claim_regeneration,max_claims
 from Calc.rollcalc import refill_per_hour
 from Database.Base import db_action,get_attribute
 from Database.User import add_player,save_claims,get_player
-from Database.Character import get_character,add_character
+from Database.Character import get_character
 from Database.Inventory import inventory_add_character,get_inventory,get_item,count_slots,count_owners
 from error import GameError,ExtinctionError
 from Reference.balance import Rarity_base as Rarity

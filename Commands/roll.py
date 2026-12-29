@@ -5,6 +5,7 @@ import asyncio
 from error import GameError
 from configuration import active_channel
 from Actions import roll_action
+from Actions.display_action import get_character_traits
 from Views.character_card import character_card
 from Reference.balance import Rarity_base
 
@@ -19,14 +20,16 @@ class roll_command(commands.Cog):
 
         try:
             character = await asyncio.to_thread(roll_action.roll, interaction.user.id)
+            traits = await asyncio.to_thread(get_character_traits, character["Id"])
+            rolls,maxr =  await asyncio.to_thread(roll_action.get_rolls, interaction.user.id)
         except GameError as e:
             await interaction.followup.send(f"{e}", ephemeral=True)
             return
-        await create_embed(character,interaction)
+        await create_embed(character,traits,rolls,maxr,interaction)
         #await interaction.followup.send(f"{character["Username"]}") used to test remove later
 
 
-async def create_embed(character, interaction: discord.Interaction): #this needs to be rewritten bruh
+async def create_embed(character,traits, rolls,maxr,interaction: discord.Interaction): #this needs to be rewritten bruh
     
     embed = discord.Embed(
         title=f"{character["Username"]} ({character["Display"]})",
@@ -35,18 +38,20 @@ async def create_embed(character, interaction: discord.Interaction): #this needs
     embed.add_field(name="",value=f"**Rarity:** {character['Rarity']} {Rarity_base[character['Rarity']].icon}!",inline=False)
     embed.add_field(
         name="",
-        value="🌕 Origin: test",
-        inline=True
+        value=f"🌕 Origin: **{', '.join(traits['Origin'])}**" ,
+        inline=False
     )
     embed.add_field(
         name="",
-        value="☀️ Class:test",
-        inline=True
+        value=f"☀️ Class: **{', '.join(traits['Class'])}**",
+        inline=False
     )
+    
 
     embed.set_image(url=character["Url"])
-    embed.set_footer(text=f"rolled by {interaction.user.display_name}!", icon_url=interaction.user.display_avatar.url)
-    view = character_card(character, embed)
+    embed.set_footer(text=f"rolled by {interaction.user.display_name}! ({rolls}/{maxr} rolls left)", icon_url=interaction.user.display_avatar.url)
+    
+    view = character_card(character,embed)
     
     view.message = await interaction.followup.send(embed=embed,view=view,wait=True)
     

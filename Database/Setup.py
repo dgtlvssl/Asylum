@@ -7,16 +7,16 @@ def create_tables():
     Username TEXT NOT NULL,
     Display TEXT NOT NULL,
     Url TEXT NOT NULL,
-    Rarity TEXT NOT NULL DEFAULT 'Npc',
+    Rarity TEXT NOT NULL DEFAULT 'Unrated',
     
-    Edge INTEGER NOT NULL Default 0,
+    Aggression INTEGER NOT NULL Default 0,
     Influence INTEGER NOT NULL Default 0,
-    Humour INTEGER NOT NULL Default 0,
-    Niceness INTEGER NOT NULL Default 0,
+    Charisma INTEGER NOT NULL Default 0,
+    Kindness INTEGER NOT NULL Default 0,
     Intellect INTEGER NOT NULL Default 0,
-    Cringe INTEGER NOT NULL Default 0,
-    Ragebait INTEGER NOT NULL Default 0,
-    Weird INTEGER NOT NULL Default 0
+    Shameless INTEGER NOT NULL Default 0,
+    Bait INTEGER NOT NULL Default 0,
+    Quirky INTEGER NOT NULL Default 0
     """)
     create_table("Traits", """ 
     Char_Id INTEGER NOT NULL,
@@ -35,10 +35,10 @@ def create_tables():
     Kill_Count INTEGER NOT NULL DEFAULT 0,
     Kill_Refill TEXT,
     Rolls INTEGER NOT NULL DEFAULT 8,
-    Max_Rolls INTEGER NOT NULL DEFAULT 6,
+    Max_Rolls INTEGER NOT NULL DEFAULT 8,
     Roll_Refill INTEGER,
-    Claims INTEGER NOT NULL DEFAULT 6,
-    Max_Claims INTEGER NOT NULL DEFAULT 6,
+    Claims INTEGER NOT NULL DEFAULT 4,
+    Max_Claims INTEGER NOT NULL DEFAULT 4,
     Claim_Refill Integer
     """)
     create_table("Inventory", """ 

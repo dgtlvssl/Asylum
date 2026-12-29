@@ -1,5 +1,4 @@
 from error import GameError
-from configuration import max_rolls,roll_regeneration
 from Database.Base import db_action
 from Database.User import add_player, get_player, save_rolls
 from Database.Character import get_all_characters
@@ -32,4 +31,8 @@ def roll(uid):
         save_rolls(db,uid, rolls_left,last_refill)
         return choice
 
+def get_rolls(uid):
+    with db_action() as db:
+        user = get_player(db,uid)
+        return user["Rolls"],user["Max_Rolls"]
         

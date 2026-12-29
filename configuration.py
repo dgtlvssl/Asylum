@@ -13,3 +13,5 @@ background_color = "#291C3B"
 grid_color = "#403d4d"
 text_color = "#bf98ff"
 text_secondary_color = "#b5a2d6"
+
+max_radar_val = 45

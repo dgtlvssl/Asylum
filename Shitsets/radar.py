@@ -1,11 +1,12 @@
 import io
 import math
 
-from configuration import background_color,grid_color,text_color,text_secondary_color
+from configuration import background_color,grid_color,text_color,text_secondary_color,max_radar_val
 from matplotlib.figure import Figure
 from Reference.balance import Rarity_base as Rarity
 from Reference.stats import Stats
 #angles start from pi/2 and adds a section per stat so, pi/2 - 2pi/(i/n) for i in {0,1,2...,n-1} where n is length of stats
+#idfk why I wrote this
 n = 8
 
 angles = [(math.pi/2) - (2 * math.pi)*i/n for i in range(n)]
@@ -17,15 +18,15 @@ def draw_radar(char):
 def render(name,rarity,values: tuple):
     col = Rarity[rarity].color
 
-    fig = Figure(figsize=(6,6.1), facecolor=background_color)
+    fig = Figure(figsize=(6.5,6.2), facecolor=background_color)
     axes = fig.add_axes((0.0,0.0,1,0.9))
     axes.set(xlim=(-1.45, 1.45), ylim=(-1.4, 1.4), aspect="equal")
     axes.axis("off")
-    for lvl in (0.2,0.4,0.6,0.8,1.0): #Ill change this to use config vals later
+    for lvl in (0.2,0.4,0.6,0.8,1.0): #Ill change this to use config vals later (it basically decides how many sections there are)
         axes.plot(*ring([lvl] * n), color=grid_color,linewidth=1.5 if lvl==1 else 0.85)
     for angl in angles:
         axes.plot([0,math.cos(angl)],[0,math.sin(angl)],color=grid_color,linewidth=0.85)
-    x,y = ring([min(val, 150)/ 150 for val in values])
+    x,y = ring([min(val, max_radar_val)/ max_radar_val for val in values])
     axes.fill(x,y,color=col,alpha=0.45)
     axes.plot(x,y,color=col, linewidth=1.4,marker="o",markersize=5)
     for stat, val, angl in zip(Stats,values,angles):

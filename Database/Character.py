@@ -1,5 +1,5 @@
 
-from Database.Base import get_row,set_attribute
+from Database.Base import get_row,set_attribute,get_attribute
 
 
 def add_character(db,uid,user,name,avatar):
@@ -20,6 +20,10 @@ def get_all_characters(db):
 
 def get_character(db,uid):
     return get_row(db,"Characters","Id",uid)
+
+def get_traits(db,uid,name):
+    a = db.execute(f"SELECT Trait FROM Traits WHERE Type = ? AND Char_Id = ?", (name,uid)).fetchall()
+    return [b["Trait"] for b in a]
 
 def update_character(db,uid,name,val):
     set_attribute(db,"Characters",name,val,uid,"Id")

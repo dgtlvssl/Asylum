@@ -1,8 +1,9 @@
-Stats = ["Edge",
+from dataclasses import dataclass
+Stats = ["Aggression",
+    "Charisma",
     "Influence",
-    "Humour",
     "Kindness",
+    "Quirky",
+    "Shameless", 
     "Intellect",
-    "Shameless",
-    "Ragebait",
-    "Weird",]
+    "Bait",]

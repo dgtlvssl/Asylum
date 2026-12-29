@@ -3,43 +3,47 @@ from discord import app_commands
 from discord.ext import commands
 import asyncio
 import io
-from Actions.display_action import get_character
+from Actions.display_action import get_character, get_character_traits
 from error import GameError
 from Reference.balance import Rarity_base
 from Shitsets.radar import draw_radar
 class display_command(commands.Cog):
     @app_commands.command(name="display",description="Display character stats")
     @app_commands.checks.cooldown(1,2)
-    @app_commands.checks.has_permissions(administrator=True)
     async def display(self, interaction: discord.Interaction, character: discord.Member):
         await interaction.response.defer(ephemeral=False)
         try:
             char = await asyncio.to_thread(get_character, character.id)
+            traits = await asyncio.to_thread(get_character_traits, character.id)
         except GameError as e:
             await interaction.followup.send(f"{e}", ephemeral=True)
             return
         if char is None:
             await interaction.followup.send(f"Chracter not found!", ephemeral=True)
             return
-        await create_embed(char,interaction)
+        if char["Rarity"] == "Unrated":
+            await interaction.followup.send(f"Character not rated yet!")
+        
+        await create_embed(char,traits,interaction)
         
         
 
-async def create_embed(character,interaction):
+async def create_embed(character,traits,interaction):
     embed = discord.Embed(
             title=f"{character["Username"]} ({character["Display"]})",
             colour=discord.Color.from_str(Rarity_base[character["Rarity"]].color)
     )
     embed.add_field(name="",value=f"**Rarity:** {character['Rarity']} {Rarity_base[character['Rarity']].icon}!",inline=False)
+
     embed.add_field(
         name="",
-        value="🌕 Origin: test",
-        inline=True
+        value=f"🌕 Origin: **{', '.join(traits['Origin'])}**" ,
+        inline=False
     )
     embed.add_field(
         name="",
-        value="☀️ Class: test",
-        inline=True
+        value=f"☀️ Class: **{', '.join(traits['Class'])}**",
+        inline=False
     )
     
     embed.set_thumbnail(url=character["Url"])

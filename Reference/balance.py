@@ -19,9 +19,9 @@ Rarity_base = {
     "Pinnacle":    Rarity(0.04 ,5   ,1,    650, "#D41717",  "✨✨✨✨✨" ,low_tier=False),
     "Goated" :     Rarity(0.45 ,4   ,2,    200, "#FCDA45",  "🌟🌟🌟🌟"    ,low_tier=False),
 
-    "Truecel" :    Rarity(2.26 ,3   ,3,    60,  "#870bc0",  "⭐⭐⭐"      ,low_tier=False),
-    "Potential":   Rarity(4    ,2   ,4,    40,  "#66a5ee",  "⭐⭐"         ,low_tier=False),
-    "Chud" :       Rarity(9   ,2    ,15,   12,  "#66ee73",  "⭐"),
+    "Truecel" :    Rarity(1.26 ,3   ,3,    60,  "#870bc0",  "⭐⭐⭐"      ,low_tier=False),
+    "Potential":   Rarity(4.5    ,2   ,4,    40,  "#66a5ee",  "⭐⭐"         ,low_tier=False),
+    "Chud" :       Rarity(9.5   ,2    ,15,   12,  "#66ee73",  "⭐"),
     "Npc" :        Rarity(65   ,1   ,None, 6,   "#9B9A9A",  "⚪"),
     "Bum" :        Rarity(18   ,1   ,None, 4,   "#4D4D4D",  "🗑️"), 
     "Disposable" : Rarity(1    ,1   ,1, 2,      "#886F43",  "🚮"),
